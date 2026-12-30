@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>乐意识字 · 听音四选一 · 蛋糕失踪案</title>
+<meta name="description" content="听读音，从四个汉字或四幅图里选一个。门里的口、耳、马、人，演一场蛋糕失踪案。">
+<link rel="icon" href="cat.svg"><meta name="theme-color" content="#fffaf0">
+<link rel="stylesheet" href="style.css"><script defer src="films.js"></script><script defer src="app.js"></script></head>
+<body id="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4Q5 1 8 2.5L21 10.5Q23 12 21 13.5L8 21.5Q5 23 5 20Z"/></symbol>
+<symbol id="game" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 6l1 6q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-6q1-6 5-6Z"/><path d="M6 11h4M8 9v4m7-1h.2m2.3-2.3h.2"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 17q-2-2-2-6 0-8 10-8t10 8q0 8-10 8H9l-5 3Z"/><path d="M8 11q4 5 8 0"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM3 9 2 5l18-4 1 4ZM7 4l4 3m2-5 4 3"/><path fill="currentColor" d="m10.5 13 4 2-4 2Z"/></symbol>
+<symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="../"><img src="cat.svg" alt="">乐意识字</a>
+<nav><a href="#home">听音四选一</a><a href="#movies">看故事</a><a href="../">吞掉太阳</a></nav>
+<button class="notes" id="reviews"><svg><use href="#chat"/></svg>我的点评<span id="count"></span></button>
+</div></header>
+<main>
+<section id="quiz">
+<div class="wrap playZone">
+<div class="intro">
+<h1>听一听，<br><em id="instruction">点个字</em><i>！</i></h1>
+<p id="hint" aria-live="polite">先听读音，再选一扇门。</p>
+<button id="sound" class="btn"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3ZM16 8Q20 12 16 16M19 4Q26 12 19 20"/></svg><span>听读音</span></button>
+</div>
+<div class="board"><div class="row"><div id="switch"><button aria-pressed="true">选字</button><button aria-pressed="false">选图</button><button aria-pressed="false">换句</button></div><span id="step"></span></div>
+<div id="four"></div>
+<div id="result" hidden><h3>四扇门都打开了！</h3><p></p><button class="btn" id="again">再来一轮</button></div></div></div>
+<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24Q90 0 180 20T360 20T540 20T720 20T900 20T1080 20T1260 20T1440 20V46H0" fill="var(--paper)"/></svg></section>
+<dialog id="rescue" aria-label="看故事，再试一次"><video playsinline controls id="help"></video><button class="btn yellow" id="retry">再试一次</button></dialog>
+<section class="wrap shelf" id="movies"><div class="title"><h2><svg><use href="#film"/></svg>蛋糕失踪案</h2><span id="total"></span><button id="series" class="outline"><svg><use href="#play"/></svg>四集连播</button></div>
+<div id="grid"></div><div hidden><div id="categories"></div><input id="query"><select id="lang"></select><button id="more"></button></div></section>
+<section class="wrap" id="parents"><h3>门里藏着谁？</h3><p>先听音找字。选错了，看看门里是谁在做什么，再换个位置找一次。想试试是不是真懂了，明天点「换句」，用四个字把新句子补完整。</p>
+<details><summary>家长怎么看点评？</summary>点开任意一集，选个表情或写一句话。在这台设备的同一浏览器点「我的点评」，可以查看、删除或复制分享。记录只保存在本机，不用填写姓名。</details>
+<details><summary>为什么只练四个字？</summary>四扇门的外形一样，门里的口、耳、马、人决定你选哪个字。「问」和「闻」还得听清声调。故事帮助联想，这里取「闻声」的听见义。答对一轮后，试试隔天还能不能读出来。</details>
+</section></main>
+<footer><div class="wrap"><div><h3>下一站，谁把太阳吞了？</h3><a href="../">试玩《一口吞掉太阳》</a></div><a class="btn yellow" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@HanziAntics">关注《字会闯祸》</a></div></footer>
+<dialog id="player" aria-labelledby="now"><form method="dialog"><button class="close" aria-label="关闭播放">×</button></form>
+<div class="stage"><video id="video" controls playsinline preload="none"></video>
+<div class="review"><small id="info"></small><h3 id="now"></h3>
+<div class="controls"><button id="prev">上一条</button><button id="next">下一条</button><label><input id="auto" type="checkbox">连播</label></div>
+<h4>你觉得怎么样？</h4><div id="feel"></div>
+<textarea id="note" maxlength="180" placeholder="哪个地方最好笑，或者没看懂？" aria-label="补充意见"></textarea>
+<small id="saved" aria-live="polite"></small><button class="link" id="my">查看我的点评</button></div></div></dialog>
+<dialog id="book" aria-labelledby="bookTitle"><form method="dialog"><button class="close" aria-label="关闭点评">×</button></form><h2 id="bookTitle">我的点评</h2><p id="privacy"></p><div id="entries"></div><div class="actions"><button class="btn" id="copy">复制全部点评</button><button class="outline" id="share">分享</button></div><small id="status" aria-live="polite"></small></dialog>
+<script defer src="quiz.js"></script></body></html>
